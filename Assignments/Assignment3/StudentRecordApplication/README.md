@@ -1,6 +1,6 @@
 # Student Record Application
 
-Student records management system using Java.
+Student records and information management system using Java.
 
 ## Features
 - Add student details
@@ -12,3 +12,4 @@ Student records management system using Java.
 - Maven
 - Git
 
+![mergeConflictIMage](image-1.png)

@@ -13,10 +13,15 @@ public class Main {
                 case 1: addStudent(); break;
                 case 2: viewStudents(); break;
                 case 3: searchStudent(); break;
-                case 4: System.out.println("Exit"); break;
+                case 4:
+                    System.out.println("Total Students: " + students.size());
+                    break;
+                case 5:
+                    System.out.println("Exit");
+                    break;
                 default: System.out.println("Invalid choice");
             }
-        } while(choice!=4);
+        } while(choice!=5);
     }
     static void addStudent() {
         System.out.print("Enter ID: "); int id=sc.nextInt(); sc.nextLine();

@@ -43,8 +43,9 @@
 
 **ER diagram:**
 
+### Entities and Relationships
 
-@'
+```text
              COLLEGE REGISTRATION ER DIAGRAM
              ===============================
 
@@ -55,7 +56,6 @@
 |    student_name     |
 |    student_email    |
 +---------------------+
-          |
           | 1
           |
           | N
@@ -64,9 +64,8 @@
 +---------------------+
 | PK,FK student_id    |
 | PK,FK course_id     |
-|     registration_date
+|    registration_date|
 +---------------------+
-          |
           | N
           |
           | 1
@@ -78,7 +77,6 @@
 |    course_fee       |
 | FK faculty_id       |
 +---------------------+
-          |
           | N
           |
           | 1
@@ -89,18 +87,15 @@
 |    faculty_name     |
 +---------------------+
 
-RELATIONSHIPS:
-1. STUDENTS  1:N REGISTRATIONS
-2. COURSES   1:N REGISTRATIONS
-3. FACULTY   1:N COURSES
-4. STUDENTS  M:N COURSES (through REGISTRATIONS)
+Relationships:
+- Students to Registrations: 1:N
+- Courses to Registrations: 1:N
+- Faculty to Courses: 1:N
+- Students to Courses: M:N
 
-PK = Primary Key
-FK = Foreign Key
-'@ | Set-Content college-registration-er-diagram.txt
+PK = Primary Key | FK = Foreign Key
+```
 
-Get-Content college-registration-er-diagram.txt
+### Output
 
----
-
-**Tools Used:** PostgreSQL 17, VS Code, Draw.io.
+The ER diagram represents the final 3NF college registration database design.

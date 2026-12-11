@@ -15,7 +15,8 @@ public class StudentData {
         new Student(107, "Vijay", "AIDS", 5, 85, 90, 88),
         new Student(108, "Sneha", "ECE", 5, 92, 95, 90),
         new Student(109, "Ajay", "CSE", 5, 55, 60, 65),
-        new Student(110, "Nisha", "IT", 5, 98, 96, 94)
+        new Student(110, "Nisha", "IT", 5, 98, 96, 94),
+        new Student(111, "Sandy", "AIDS", 5, 100, 100, 100)
     );
 
     private StudentData() {

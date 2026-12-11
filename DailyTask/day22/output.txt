@@ -1,0 +1,230 @@
+
+mysql> SELECT * FROM accounts;
+
++------------+----------------+----------+
+| account_id | account_holder | balance  |
++------------+----------------+----------+
+| 1          | Santhiya       | 10000.00 |
+| 2          | Rahul          | 5000.00  |
++------------+----------------+----------+
+
+2 rows in set
+
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected
+
+mysql> UPDATE accounts SET balance = balance - 2000 WHERE account_id = 1;
+Query OK, 1 row affected
+
+mysql> UPDATE accounts SET balance = balance + 2000 WHERE account_id = 2;
+Query OK, 1 row affected
+
+mysql> COMMIT;
+Query OK, 0 rows affected
+
+
+mysql> SELECT * FROM accounts;
+
++------------+----------------+---------+
+| account_id | account_holder | balance |
++------------+----------------+---------+
+| 1          | Santhiya       | 8000.00 |
+| 2          | Rahul          | 7000.00 |
++------------+----------------+---------+
+
+2 rows in set
+
+
+========== ROLLBACK DEMONSTRATION ==========
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected
+
+mysql> UPDATE accounts SET balance = balance - 1000 WHERE account_id = 1;
+Query OK, 1 row affected
+
+mysql> UPDATE accounts SET balance = balance + 1000 WHERE account_id = 999;
+Query OK, 0 rows affected
+
+mysql> ROLLBACK;
+Query OK, 0 rows affected
+
+mysql> SELECT * FROM accounts;
+
++------------+----------------+---------+
+| account_id | account_holder | balance |
++------------+----------------+---------+
+| 1          | Santhiya       | 8000.00 |
+| 2          | Rahul          | 7000.00 |
++------------+----------------+---------+
+
+2 rows in set
+
+Rollback successful! Original balances restored.
+
+
+========== SAVEPOINT DEMONSTRATION ==========
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected
+
+mysql> UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;
+Query OK, 1 row affected
+
+mysql> SAVEPOINT after_debit;
+Query OK, 0 rows affected
+
+mysql> UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;
+Query OK, 1 row affected
+
+mysql> ROLLBACK TO SAVEPOINT after_debit;
+Query OK, 0 rows affected
+
+mysql> ROLLBACK;
+Query OK, 0 rows affected
+
+
+========== AUTOCOMMIT ==========
+
+mysql> SELECT @@autocommit;
++--------------+
+| @@autocommit |
++--------------+
+| 1            |
++--------------+
+
+mysql> SET autocommit = 0;
+Query OK, 0 rows affected
+
+mysql> START TRANSACTION;
+mysql> UPDATE accounts SET balance = balance + 500 WHERE account_id = 1;
+Query OK, 1 row affected
+
+mysql> COMMIT;
+Query OK, 0 rows affected
+
+mysql> SET autocommit = 1;
+Query OK, 0 rows affected
+
+mysql> SELECT * FROM accounts;
+
++------------+----------------+---------+
+| account_id | account_holder | balance |
++------------+----------------+---------+
+| 1          | Santhiya       | 8500.00 |
+| 2          | Rahul          | 7000.00 |
++------------+----------------+---------+
+
+
+========== ISOLATION LEVELS ==========
+
+mysql> SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+Query OK, 0 rows affected
+
+mysql> SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+Query OK, 0 rows affected
+
+mysql> SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+Query OK, 0 rows affected
+
+mysql> SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Query OK, 0 rows affected
+
+
+========== SELECT FOR UPDATE ==========
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected
+
+mysql> SELECT balance FROM accounts WHERE account_id = 1 FOR UPDATE;
+
++---------+
+| balance |
++---------+
+| 8500.00 |
++---------+
+
+mysql> UPDATE accounts SET balance = balance - 100 WHERE account_id = 1;
+Query OK, 1 row affected
+
+mysql> COMMIT;
+Query OK, 0 rows affected
+
+
+========== INVENTORY STOCK TRANSACTION ==========
+
+mysql> SELECT * FROM inventory_stock;
+
++------------+--------------+-----------------+
+| product_id | product_name | available_stock |
++------------+--------------+-----------------+
+| 101        | Laptop       | 10              |
+| 102        | Keyboard     | 20              |
++------------+--------------+-----------------+
+
+
+mysql> START TRANSACTION;
+mysql> SELECT available_stock FROM inventory_stock WHERE product_id = 101 FOR UPDATE;
+
++-----------------+
+| available_stock |
++-----------------+
+| 10              |
++-----------------+
+
+mysql> UPDATE inventory_stock SET available_stock = available_stock - 2 WHERE product_id = 101 AND available_stock >= 2;
+Query OK, 1 row affected
+
+mysql> COMMIT;
+Query OK, 0 rows affected
+
+mysql> SELECT * FROM inventory_stock;
+
++------------+--------------+-----------------+
+| product_id | product_name | available_stock |
++------------+--------------+-----------------+
+| 101        | Laptop       | 8               |
+| 102        | Keyboard     | 20              |
++------------+--------------+-----------------+
+
+
+========== INVENTORY ROLLBACK ==========
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected
+
+mysql> UPDATE inventory_stock SET available_stock = available_stock - 5 WHERE product_id = 101;
+Query OK, 1 row affected
+
+mysql> ROLLBACK;
+Query OK, 0 rows affected
+
+mysql> SELECT * FROM inventory_stock;
+
++------------+--------------+-----------------+
+| product_id | product_name | available_stock |
++------------+--------------+-----------------+
+| 101        | Laptop       | 8               |
+| 102        | Keyboard     | 20              |
++------------+--------------+-----------------+
+
+Rollback successful!
+Stock restored to original value: 8
+
+
+========== FINAL RESULT ==========
+
+Bank Transfer       : SUCCESS
+COMMIT              : SUCCESS
+ROLLBACK            : SUCCESS
+SAVEPOINT           : SUCCESS
+ACID Properties     : UNDERSTOOD
+Autocommit          : SUCCESS
+Isolation Levels    : DEMONSTRATED
+SELECT FOR UPDATE   : SUCCESS
+Inventory Deduction : SUCCESS
+Inventory Rollback : SUCCESS
+
+DAY 22 TRANSACTIONS LAB COMPLETED
+Rollback leaves data consistent.

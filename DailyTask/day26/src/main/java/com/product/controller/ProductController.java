@@ -1,3 +1,4 @@
+
 package com.product.controller;
 
 import com.product.model.Product;
@@ -6,6 +7,7 @@ import com.product.config.ProductProperties;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 
@@ -15,6 +17,12 @@ public class ProductController {
 
     private final ProductService productService;
     private final ProductProperties productProperties;
+
+    @Value("${app.environment}")
+    private String environment;
+
+    @Value("${app.message}")
+    private String message;
 
     // Constructor Injection
     public ProductController(
@@ -60,5 +68,13 @@ public class ProductController {
         return "Application Name: " + productProperties.getName()
                 + "\nDefault Category: " + productProperties.getDefaultCategory()
                 + "\nMaximum Products: " + productProperties.getMaxProducts();
+    }
+
+    // Get active profile environment information
+    @GetMapping("/environment")
+    public String getEnvironment() {
+
+        return "Environment: " + environment
+                + "\nMessage: " + message;
     }
 }

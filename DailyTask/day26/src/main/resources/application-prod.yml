@@ -1,0 +1,13 @@
+
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+app:
+  environment: Production
+  message: Running in production mode
+
+logging:
+  level:
+    com.product: INFO

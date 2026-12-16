@@ -1,0 +1,22 @@
+
+spring:
+  application:
+    name: ProductService
+
+  profiles:
+    default: dev
+
+server:
+  port: 8080
+
+app:
+  product:
+    name: ProductService
+    default-category: Electronics
+    max-products: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

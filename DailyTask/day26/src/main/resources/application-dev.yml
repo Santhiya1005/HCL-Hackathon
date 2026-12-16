@@ -1,0 +1,13 @@
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+app:
+  environment: Development
+  message: Running in development mode
+
+logging:
+  level:
+    com.product: DEBUG

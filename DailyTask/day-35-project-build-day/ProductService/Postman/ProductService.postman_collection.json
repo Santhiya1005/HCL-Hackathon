@@ -1,0 +1,48 @@
+﻿{
+  "info": {
+    "name": "Day 35 - Product Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "productId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Laptop\",\"description\":\"Student laptop\",\"price\":55000.00,\"quantity\":10}"
+        },
+        "url": "{{baseUrl}}/api/v1/products"
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/products"}
+    },
+    {
+      "name": "Get Product By ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/products/{{productId}}"}
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Laptop Pro\",\"description\":\"Updated laptop\",\"price\":65000.00,\"quantity\":8}"
+        },
+        "url": "{{baseUrl}}/api/v1/products/{{productId}}"
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/api/v1/products/{{productId}}"}
+    }
+  ]
+}

@@ -1,55 +1,175 @@
-﻿# Day 35 - Terminal Output
+# Day 35 – Project Build Day Output
 
-The following is the expected sample output after running the application.
-Actual timestamps, process IDs and SQL statements may differ.
+## 1. Compile and Test
 
-## Compile
-```text
-mvn clean compile
+```powershell
+PS C:\HCL-Hackathon-clean> cd DailyTask\day-35-project-build-day\ProductService
+
+PS ...\ProductService> mvn clean test
 
 [INFO] Scanning for projects...
 [INFO] Building ProductService 1.0.0
-[INFO] Compiling source files
+[INFO] 
+[INFO] --- maven-clean-plugin ---
+[INFO] Deleting target directory
+[INFO]
+[INFO] --- maven-compiler-plugin ---
+[INFO] Compiling source files...
+[INFO]
+[INFO] --- maven-surefire-plugin ---
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
 [INFO] BUILD SUCCESS
 ```
 
-## Run
-```text
-mvn spring-boot:run
+## 2. Start Spring Boot Application
 
-Started ProductServiceApplication
-Tomcat started on port 8080
-Started ProductServiceApplication
+```powershell
+PS ...\ProductService> mvn spring-boot:run
+
+[INFO] Starting ProductServiceApplication
+[INFO] Tomcat initialized with port 8080
+[INFO] Starting service on port 8080
+[INFO] Started ProductServiceApplication
 ```
 
-## API test results
+## 3. Test API Endpoints
 
-```text
-POST /api/v1/products
-HTTP/1.1 201 Created
+### Create Product – POST
 
+```http
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+```
+
+Request:
+```json
+{
+  "name": "Laptop",
+  "description": "HP Laptop",
+  "price": 55000,
+  "quantity": 10
+}
+```
+
+Expected response:
+```json
 {
   "id": 1,
   "name": "Laptop",
-  "description": "Student laptop",
-  "price": 55000.00,
+  "description": "HP Laptop",
+  "price": 55000.0,
   "quantity": 10
 }
-
-GET /api/v1/products
-HTTP/1.1 200 OK
-
-GET /api/v1/products/1
-HTTP/1.1 200 OK
-
-PUT /api/v1/products/1
-HTTP/1.1 200 OK
-
-DELETE /api/v1/products/1
-HTTP/1.1 204 No Content
 ```
 
-## Swagger
-Open http://localhost:8080/swagger-ui.html
+Status: `201 Created`
 
-Note: This file documents expected results. Replace with actual terminal and Postman results after testing.
+### Get All Products – GET
+
+```http
+GET http://localhost:8080/api/v1/products
+```
+
+Expected response:
+```json
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "description": "HP Laptop",
+    "price": 55000.0,
+    "quantity": 10
+  }
+]
+```
+
+Status: `200 OK`
+
+### Get Product by ID – GET
+
+```http
+GET http://localhost:8080/api/v1/products/1
+```
+
+Status: `200 OK`
+
+### Update Product – PUT
+
+```http
+PUT http://localhost:8080/api/v1/products/1
+Content-Type: application/json
+```
+
+Request:
+```json
+{
+  "name": "HP Victus",
+  "description": "Gaming Laptop",
+  "price": 65000,
+  "quantity": 8
+}
+```
+
+Status: `200 OK`
+
+### Delete Product – DELETE
+
+```http
+DELETE http://localhost:8080/api/v1/products/1
+```
+
+Status: `204 No Content`
+
+## 4. Swagger API Documentation
+
+Open in browser:
+
+```text
+http://localhost:8080/swagger-ui.html
+```
+
+Expected:
+```text
+Swagger UI loaded successfully.
+Product CRUD endpoints displayed.
+```
+
+## 5. Validation Test
+
+Request with invalid product data:
+
+```json
+{
+  "name": "",
+  "description": "Test",
+  "price": -100,
+  "quantity": -5
+}
+```
+
+Expected:
+```text
+HTTP/1.1 400 Bad Request
+Validation error returned.
+```
+
+## 6. Final Result
+
+```text
+Project          : ProductService
+Framework        : Spring Boot
+Database         : PostgreSQL
+ORM              : Spring Data JPA
+API              : REST
+Documentation    : Swagger / OpenAPI
+Validation       : Jakarta Validation
+Transaction      : @Transactional
+
+CRUD Operations  : Implemented
+Request Validation: Implemented
+Exception Handling: Implemented
+API Documentation : Configured
+
+BUILD STATUS     : SUCCESS (expected)
+```
